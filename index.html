@@ -275,7 +275,7 @@ h1, h2, h3 { margin: 0; }
 .qcol { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 2px; }
 .qcol b { font-size: 10.5px; font-weight: 800; text-align: center; color: var(--fg); }
 .qcol i { display: block; background: var(--c); border-radius: 4px 4px 0 0; opacity: .85; max-height: calc(100% - 16px); }
-.cutl { display: block; margin-top: 8px; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cutl b { color: var(--fg); }
+.cutl { display: block; margin-top: 8px; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cutl b { color: var(--fg); } .cutlk { cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; } .cutlk:hover b { color: var(--c-tt); }
 .cuts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; } .cuts span { font-size: 11px; background: var(--panel-2, rgba(0,0,0,.05)); border-radius: 8px; padding: 4px 8px; color: var(--muted); } .cuts b { color: var(--fg); margin-right: 4px; }
 .qlab { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; font-size: 10px; color: var(--muted); text-align: center; }
 a.cre { color: inherit; text-decoration: none; }
@@ -557,7 +557,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   </footer>
 </main>
 
-<script src="datos.js?v=202612022100"></script>
+<script src="datos.js?v=202612022200"></script>
 <script>
 (() => {
   const D = window.FP_DATA;
@@ -951,7 +951,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
       <div class="cre-body" style="--c:var(--c-tt)"><span class="fmt">TikTok</span><div class="cre-name">${v.video}<small style="display:block;font-weight:600;color:var(--muted);font-size:10.5px">Fuente Pura en TikTok</small></div>${statRows([['Views', F.M(v.views)], ['Me gusta', F.int(v.likes)], ['CPV', F.usd4(v.costo / v.views)]])}
       ${(() => { const q = OLAS.map((o) => (D.tiktok.find((r) => r.video === v.video && r.ola === o) || {}).views || 0), mx = Math.max(...q) || 1;
         return `<small class="qt">Views por bloque</small><div class="qbar" style="grid-template-columns:repeat(3,1fr)" role="img" aria-label="${OLAS.map((o, j) => 'Views ' + OLL(o) + ' ' + F.int(q[j])).join(', ')}">${q.map((x) => `<div class="qcol"><b class="num">${F.M(x)}</b><i style="height:${Math.max(3, x / mx * 100)}%"></i></div>`).join('')}</div><div class="qlab" style="grid-template-columns:repeat(3,1fr)">${OLAS.map((o) => `<span>${OLL(o)}</span>`).join('')}</div>`
-          + (() => { const pz = D.tt_piezas.filter((r) => r.ola === 'DIC W1-W2' && r.video === v.video); return `<small class="cutl">Cortes Dic: ${pz.length ? pz.map((r) => `<b>${r.pieza.replace(v.video + ' ', '').replace('seg', ' s')}</b> ${r.views ? F.M(r.views) : 'sin entrega'}`).join(' · ') : '—'}</small>`; })(); })()}</div>`; return a; }));
+          + (() => { const pz = D.tt_piezas.filter((r) => r.ola === 'DIC W1-W2' && r.video === v.video); return `<small class="cutl">Cortes Dic: ${pz.length ? pz.map((r) => `<span class="cutlk" role="link" tabindex="0" title="Ver ${r.pieza}" onclick="event.preventDefault();event.stopPropagation();window.open('${r.url}','_blank','noopener')"><b>${r.pieza.replace(v.video + ' ', '').replace('seg', ' s')}</b> ${r.views ? F.M(r.views) : 'sin entrega'}</span>`).join(' · ') : '—'}</small>`; })(); })()}</div>`; return a; }));
   const SERIES = [
     { id: '7', animado: true, nombre: 'Lata y botella', formatos: ['580x400', '336x280', '300x250', '250x360', '250x250', '240x400', '200x200'] },
     { id: '8', animado: true, nombre: 'Lata', formatos: ['580x400_anim_lata', '336x280_anim_lata', '300x250_anim_lata', '250x360_anim_lata', '250x250_anim_lata', '240x400_anim_lata', '200x200_anim_lata'] },
