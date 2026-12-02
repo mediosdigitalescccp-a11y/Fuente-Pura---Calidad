@@ -86,7 +86,7 @@ h1, h2, h3 { margin: 0; }
 
 /* Tarjetas KPI superiores */
 .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); margin-top: var(--gap); }
-.tile { background: var(--panel-2); border-radius: var(--radius); padding: 14px 16px; border-top: 4px solid var(--c, var(--blue)); box-shadow: 0 6px 18px rgba(3, 18, 52, .18); min-width: 0; }
+.tile { background: var(--panel-2); border-radius: var(--radius); padding: 14px 16px; border-top: 4px solid var(--c, var(--blue)); box-shadow: 0 6px 18px rgba(3, 18, 52, .18); min-width: 0; ; display: flex; flex-direction: column; justify-content: center}
 .tile small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .tile b { display: block; font-size: 22px; font-weight: 800; margin-top: 4px; }
 .tile span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -275,6 +275,8 @@ h1, h2, h3 { margin: 0; }
 .qcol { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 2px; }
 .qcol b { font-size: 10.5px; font-weight: 800; text-align: center; color: var(--fg); }
 .qcol i { display: block; background: var(--c); border-radius: 4px 4px 0 0; opacity: .85; max-height: calc(100% - 16px); }
+.cutl { display: block; margin-top: 8px; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .cutl b { color: var(--fg); }
+.cuts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; } .cuts span { font-size: 11px; background: var(--panel-2, rgba(0,0,0,.05)); border-radius: 8px; padding: 4px 8px; color: var(--muted); } .cuts b { color: var(--fg); margin-right: 4px; }
 .qlab { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; font-size: 10px; color: var(--muted); text-align: center; }
 a.cre { color: inherit; text-decoration: none; }
 a.cre:hover .cre-name, a.cre:focus-visible .cre-name { text-decoration: underline; }
@@ -400,7 +402,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .s3, .s4 { grid-column: span 6; } .s5, .s7, .s8 { grid-column: span 12; }
   .grid > .s4:last-child:nth-child(odd) { grid-column: span 12; }
-  .finds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .finds { grid-template-columns: repeat(2, minmax(0, 1fr)); } .finds .find:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .tt-aud { grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr); } .bf-prod { height: 170px; } .bf-prod:first-of-type { height: 120px; }
 }
 @media (max-width: 760px) {
@@ -511,7 +513,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   <div class="grid">
     <section class="card s5" id="genero-card"><h3>Género</h3><p class="sub">Distribución por canal.</p><div class="gens-c"><div class="gens" id="gens"></div></div></section>
     <section class="card s7"><h3>Edad por canal</h3><div class="ctl" style="margin-top:10px">Canal <span class="seg" id="seg-edad"><button type="button" data-v="todos" aria-pressed="true">Todos</button><button type="button" data-v="Meta" aria-pressed="false">Meta</button><button type="button" data-v="YouTube" aria-pressed="false">YouTube</button><button type="button" data-v="Display" aria-pressed="false">Display</button></span></div><div class="keys" id="edad-keys"></div><div class="chart" id="c-edad"></div></section>
-    <section class="card s12 tt-card"><div class="tt-logo" id="tt-logo"></div><h3>TikTok · datos generales, edad y región</h3><p class="sub">Datos generales de toda la campaña en TikTok y su detalle por bloque (W1–W2 y W3–W4 de noviembre). Edad y región: porcentaje del alcance de cada video.</p><div class="gdn-stats tt-stats" id="tt-stats"></div><div class="tt-charts"><div class="tt-box"><h4>Views por bloque</h4><div class="chart" id="tt-c-views"></div></div><div class="tt-box"><h4>Reparto de views</h4><div class="chart" id="tt-c-mix"></div></div><div class="tt-box"><h4>¿Qué hicieron después de ver el video?</h4><p class="sub" style="margin:2px 0 8px">Total de la campaña (W1–W2 + W3–W4), no separado por bloque.</p><div id="tt-c-fun"></div></div></div><div class="tt-aud" id="tt-aud"></div></section>
+    <section class="card s12 tt-card"><div class="tt-logo" id="tt-logo"></div><h3>TikTok · datos generales, edad y región</h3><p class="sub">Datos generales de toda la campaña en TikTok y su detalle por bloque (Nov W1–W2, Nov W3–W4 y Dic W1–W2). Edad y región: porcentaje del alcance de cada video.</p><div class="gdn-stats tt-stats" id="tt-stats"></div><div class="tt-charts"><div class="tt-box"><h4>Views por bloque</h4><div class="chart" id="tt-c-views"></div></div><div class="tt-box"><h4>Reparto de views</h4><div class="chart" id="tt-c-mix"></div></div><div class="tt-box"><h4>¿Qué hicieron después de ver el video?</h4><p class="sub" style="margin:2px 0 8px">Total de la campaña (W1–W2 + W3–W4), no separado por bloque.</p><div id="tt-c-fun"></div></div></div><div class="tt-aud" id="tt-aud"></div></section>
   </div>
 
   <div class="sec" id="region"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h2>Región</h2><span class="sec-line"></span><p>Peso de cada departamento dentro de cada canal</p></div>
@@ -526,7 +528,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   <div class="sec" id="creativos"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m21 16-5-5L5 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h2>Creativos</h2><span class="sec-line"></span><p>Ordenados por impresiones o views</p></div>
   <div class="grid">
     <section class="card s12"><h3>Creativos de Meta</h3><p class="sub">PPV: spot en video · PPL: pieza estática · MP: carrusel. % interacción = interacciones ÷ impresiones. En los videos, % reproducción = reproducciones ÷ impresiones.</p><div class="cards" id="cre-meta"></div></section>
-    <section class="card s12"><h3>Videos de YouTube y TikTok</h3><p class="sub">YouTube: VTR = views ÷ impresiones; las barras muestran cuántos de los que vieron el video llegaron al 25%, 50%, 75% y 100%. TikTok: acumulado de W1-W2 y W3-W4; CPV = costo ÷ visualizaciones.</p><div class="cards" id="cre-yt"></div></section>
+    <section class="card s12"><h3>Videos de YouTube y TikTok</h3><p class="sub">YouTube: VTR = views ÷ impresiones; las barras muestran cuántos de los que vieron el video llegaron al 25%, 50%, 75% y 100%. TikTok: acumulado de Nov W1–W2, Nov W3–W4 y Dic W1–W2; CPV = costo ÷ visualizaciones.</p><div class="cards" id="cre-yt"></div></section>
     <section class="card s12"><h3>Display · formatos de la campaña</h3><p class="sub" id="gdn-sub">—</p><div class="ctl"><label for="sel-gdn">Tipo</label> <span class="seg" id="seg-gdn"></span><select id="sel-gdn" class="sel"></select></div><p class="gdn-tipo" id="gdn-tipo"></p><div class="gdn-line" id="gdn-line"></div><div class="gdn-stats" id="gdn-stats"></div><div class="gdn-top"><h4>Banners con más clics</h4><div class="gdn-top-l" id="gdn-top"></div></div></section>
   </div>
 
@@ -541,7 +543,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     <ul>
       <li>Fuente: hoja <b>Data FP - Calidad 2026</b> (exportaciones de Meta Ads, Google Ads YouTube, Google Ads Display y TikTok Ads).</li>
       <li>Plan del Media Flow para el período completo (5 nov – 31 dic): Meta $5,250 (CPM $0.30–0.35, 15.0–17.5 M impresiones; KPI alcance y frecuencia); YouTube $4,500 (CPM $0.60, CPV $0.002, 7.5 M impresiones y 2.25 M views; KPI views y VTR); TikTok $3,000 ($2,250 del plan + $750 reasignados de LinkedIn, que no se activó; CPV $0.0015, 1.5 M views); Display $2,250 (CPM $0.50, 4.5 M impresiones). Presupuesto total: $15,000.</li>
-      <li>Meta, YouTube y Display se compran por olas (W1-W2 y W3-W4). El alcance y la frecuencia son los acumulados que reporta cada plataforma por ola; los usuarios de una ola pueden repetirse en la otra, por eso el alcance y los usuarios únicos se muestran por ola y no se suman.</li>
+      <li>Meta, YouTube y Display se compran por olas (Nov W1–W2, Nov W3–W4 y Dic W1–W2). El alcance y la frecuencia son los acumulados que reporta cada plataforma por ola; los usuarios de una ola pueden repetirse en la otra, por eso el alcance y los usuarios únicos se muestran por ola y no se suman.</li>
       <li>El avance esperado se calcula con los días completos transcurridos contra los 57 días de la campaña. El día en curso aparece en cursiva y no cuenta para el ritmo.</li>
       <li>TikTok reporta por quincena: visualizaciones, costo, me gusta, visitas al perfil y nuevos seguidores. Su audiencia viene en porcentajes por video.</li>
       <li>Display: se muestran impresiones, clics y CTR. Los resultados por banner vienen del nombre del anuncio en Google Ads; su suma (1.38 M impresiones) es mayor que el total diario de la campaña (1.26 M) por el corte de la exportación, por eso los totales usan el dato diario.</li>
@@ -555,14 +557,13 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   </footer>
 </main>
 
-<script src="datos.js?v=202611302100"></script>
+<script src="datos.js?v=202612022100"></script>
 <script>
 (() => {
   const D = window.FP_DATA;
   const CH = ['Meta', 'YouTube', 'TikTok', 'Display'];
-  const VNOM = { G4YsEIWVi2Y: 'Agua Gasificada', aiHWi4r6b4w: 'Agua Mineral', zcWM8awGdFc: 'Agua Gasificada', dyWARNUkFYs: 'Agua Mineral' };
-  const VFMT = { G4YsEIWVi2Y: 'Short', aiHWi4r6b4w: 'Short', zcWM8awGdFc: 'Pantalla completa', dyWARNUkFYs: 'Pantalla completa' };
-  const VAD = { G4YsEIWVi2Y: 'RSPV_GASIFICADA_CALIDAD_49s', zcWM8awGdFc: 'RSPV_GASIFICADA_CALIDAD_49s', aiHWi4r6b4w: 'RSPV_MINERAL_CALIDAD_48s', dyWARNUkFYs: 'RSPV_MINERAL_CALIDAD_48s' };
+  const YM = D.yt_meta, VNOM = Object.fromEntries(Object.entries(YM).map(([k, v]) => [k, v.producto])), VFMT = Object.fromEntries(Object.entries(YM).map(([k, v]) => [k, v.formato])), VAD = Object.fromEntries(Object.entries(YM).map(([k, v]) => [k, v.anuncio]));
+  const OLN = { 'W1-W2': 'Nov W1–W2', 'W3-W4': 'Nov W3–W4', 'DIC W1-W2': 'Dic W1–W2' }, OLL = (o) => OLN[o] || o;
   const VIMG = { 'Agua Mineral': 'PPV_SPOT_CALIDAD_MINERAL_48s', 'Agua Gasificada': 'PPV_SPOT_CALIDAD_GASIFICADA_50s' };
   const COL = { Meta: 'var(--c-meta)', YouTube: 'var(--c-yt)', TikTok: 'var(--c-tt)', Display: 'var(--c-gdn)' };
   const PLAN = {
@@ -619,7 +620,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   const tiles = [
     ['Inversión total', F.usd(inv), F.pct(inv / budget) + ' de ' + F.usd0(budget), 'var(--blue)'],
     ['Impresiones', F.int(impTot), 'Meta, YouTube y Display', 'var(--sky)'],
-    (() => { const o = olas('Meta'), cur = o[o.length - 1], prev = o.slice(0, -1); return ['Alcance Meta · ' + cur.ola.replace('-', '–'), F.int(cur.alcance), 'frecuencia ' + F.d2(cur.frecuencia) + prev.map((p) => ' · ' + p.ola.replace('-', '–') + ': ' + F.int(p.alcance)).join(''), COL.Meta]; })(),
+    (() => { const o = olas('Meta'), cur = o[o.length - 1], prev = o.slice(0, -1); return ['Alcance Meta · ' + OLL(cur.ola), F.int(cur.alcance), 'frecuencia ' + F.d2(cur.frecuencia) + prev.map((p) => ' · ' + OLL(p.ola) + ': ' + F.int(p.alcance)).join(''), COL.Meta]; })(),
     ['Views YouTube', F.int(T.YouTube.views), 'VTR ' + F.pct1(T.YouTube.views / T.YouTube.imp), COL.YouTube],
     ['Views TikTok', F.int(T.TikTok.views), F.int(T.TikTok.seg) + ' nuevos seguidores', COL.TikTok],
     ['Impresiones Display', F.int(T.Display.imp), 'CTR ' + F.pct2(T.Display.clics / T.Display.imp), COL.Display]
@@ -645,13 +646,13 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   ];
   document.getElementById('months').replaceChildren(...MESES.map((m) => {
     const d = el('section', 'month'); d.style.setProperty('--c', m.c);
-    const gasto = inv * (ultima >= m.ini && ultima <= m.fin || ultima > m.fin ? 1 : 0);
+    const invMes = sum(D.diario.filter((r) => r.fecha >= m.ini && r.fecha <= m.fin), 'costo') + sum(D.tiktok.filter((r) => (r.ola.startsWith('DIC') ? '2026-12' : '2026-11') === m.ini.slice(0, 7)), 'costo');
     const ini = m.ini < INICIO ? INICIO : m.ini, diasMes = days(ini, m.fin) + 1, transc = ultCompleta < ini ? 0 : Math.min(diasMes, days(ini, ultCompleta) + 1), esp = transc / diasMes;
     const enMes = ultima >= m.ini && ultima <= m.fin;
-    const meterMes = enMes ? `<div class="meter" style="--c:${m.c}"><div class="meter-top"><span>Invertido en el mes</span><b class="num">${F.pct(inv / m.monto)}</b></div>
-      <div class="bar" role="img" aria-label="Invertido ${F.pct(inv / m.monto)} del presupuesto del mes; esperado ${F.pct(esp)}"><i style="width:${Math.min(100, inv / m.monto * 100)}%"></i><em style="left:calc(${esp * 100}% - 1px)"></em></div>
-      <div class="meter-foot"><span class="num">${F.usd0(inv)} de ${F.usd0(m.monto)}</span><span>Esperado a la fecha: ${F.pct(esp)}</span></div></div>`
-      : `<div class="meter-foot" style="font-size:12px"><span>Presupuesto del mes: ${F.usd0(m.monto)}</span><span>${ultima < m.ini ? 'Inicia el ' + F.fecha(m.ini) : 'Cerrado'}</span></div>`;
+    const meterMes = enMes ? `<div class="meter" style="--c:${m.c}"><div class="meter-top"><span>Invertido en el mes</span><b class="num">${F.pct(invMes / m.monto)}</b></div>
+      <div class="bar" role="img" aria-label="Invertido ${F.pct(invMes / m.monto)} del presupuesto del mes; esperado ${F.pct(esp)}"><i style="width:${Math.min(100, invMes / m.monto * 100)}%"></i><em style="left:calc(${esp * 100}% - 1px)"></em></div>
+      <div class="meter-foot"><span class="num">${F.usd0(invMes)} de ${F.usd0(m.monto)}</span><span>Esperado a la fecha: ${F.pct(esp)}</span></div></div>`
+      : `<div class="meter-foot" style="font-size:12px"><span>${ultima > m.fin ? 'Invertido: ' + F.usd0(invMes) + ' de ' + F.usd0(m.monto) : 'Presupuesto del mes: ' + F.usd0(m.monto)}</span><span>${ultima < m.ini ? 'Inicia el ' + F.fecha(m.ini) : 'Cerrado'}</span></div>`;
     d.innerHTML = `<div class="month-head"><h3>${m.nombre.toUpperCase()}</h3><b class="num">${F.pct(m.pct)} · ${F.usd0(m.monto)}</b></div>
       <div class="waves">${m.olas.map(([w, t, txt, a, b]) => { const st = ultima > b ? 'done' : ultima >= a ? 'on' : ''; return `<div class="wave ${st}">${st ? `<span class="st">${st === 'on' ? 'EN CURSO' : 'CERRADO'}</span>` : ''}<small>${w}</small><strong>${t}</strong><p>${txt}</p></div>`; }).join('')}</div>${meterMes}`;
     return d; }));
@@ -670,13 +671,13 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
       <div class="meter-foot"><span class="num">Plan ${fmt(plan)} · ${F.pct(Math.abs(1 - r))} ${ok ? 'menos' : 'más'}</span><span class="pill ${ok ? 'ok' : 'bad'}">${ok ? 'Mejor que el plan' : 'Sobre el plan'}</span></div></div>`; };
   const flowCards = {
     Meta: () => `${meter('Inversión', T.Meta.costo, PLAN.Meta.budget, F.usd0, { gasto: 1 })}${meter('Impresiones (meta 15 M)', T.Meta.imp, PLAN.Meta.imp, F.M)}${costMeter('CPM real', cpm('Meta'), 0.35, F.usd)}
-      <div class="kv"><span>Alcance W1-W2</span><b class="num">${F.int(olas('Meta')[0].alcance)} · f ${F.d2(olas('Meta')[0].frecuencia)}</b><span>Alcance W3-W4</span><b class="num">${F.int(olas('Meta')[1].alcance)} · f ${F.d2(olas('Meta')[1].frecuencia)}</b><span>Interacciones</span><b class="num">${F.int(T.Meta.inter)}</b><span>ThruPlays</span><b class="num">${F.int(T.Meta.thru)}</b></div>`,
+      <div class="kv">${olas('Meta').map((o) => `<span>Alcance ${OLL(o.ola)}</span><b class="num">${F.int(o.alcance)} · f ${F.d2(o.frecuencia)}</b>`).join('')}<span>Interacciones</span><b class="num">${F.int(T.Meta.inter)}</b><span>ThruPlays</span><b class="num">${F.int(T.Meta.thru)}</b></div>`,
     YouTube: () => `${meter('Inversión', T.YouTube.costo, PLAN.YouTube.budget, F.usd0, { gasto: 1 })}${meter('Impresiones', T.YouTube.imp, PLAN.YouTube.imp, F.M)}${meter('Views', T.YouTube.views, PLAN.YouTube.views, F.M)}
-      <div class="kv"><span>VTR</span><b class="num">${F.pct1(T.YouTube.views / T.YouTube.imp)}</b>${olas('YouTube').map((o) => `<span>Usuarios únicos ${o.ola.replace('-', '–')}</span><b class="num">${F.int(o.alcance)}</b>`).join('')}<span>Vistas completas (100%)</span><b class="num">${F.int(T.YouTube.q100)}</b></div>`,
+      <div class="kv"><span>VTR</span><b class="num">${F.pct1(T.YouTube.views / T.YouTube.imp)}</b>${olas('YouTube').map((o) => `<span>Usuarios únicos ${OLL(o.ola)}</span><b class="num">${F.int(o.alcance)}</b>`).join('')}<span>Vistas completas (100%)</span><b class="num">${F.int(T.YouTube.q100)}</b></div>`,
     TikTok: () => `${meter('Inversión', T.TikTok.costo, PLAN.TikTok.budget, F.usd0, { gasto: 1 })}${meter('Views', T.TikTok.views, PLAN.TikTok.views, F.M)}${costMeter('CPV real', T.TikTok.costo / T.TikTok.views, PLAN.TikTok.cpv, F.usd4)}
       <div class="kv"><span>Me gusta</span><b class="num">${F.int(T.TikTok.likes)}</b><span>Visitas al perfil</span><b class="num">${F.int(T.TikTok.perfil)}</b><span>Nuevos seguidores</span><b class="num">${F.int(T.TikTok.seg)}</b><span>Costo por seguidor</span><b class="num">${F.usd3(T.TikTok.costo / T.TikTok.seg)}</b></div>`,
     Display: () => `${meter('Inversión', T.Display.costo, PLAN.Display.budget, F.usd0, { gasto: 1 })}${meter('Impresiones', T.Display.imp, PLAN.Display.imp, F.M)}${costMeter('CPM real', cpm('Display'), PLAN.Display.cpm, F.usd)}
-      <div class="kv"><span>Clics</span><b class="num">${F.int(T.Display.clics)}</b><span>CTR</span><b class="num">${F.pct2(T.Display.clics / T.Display.imp)}</b><span>Usuarios · frecuencia</span><b class="num">${F.int(T.Display.alcance)} · ${F.d1(olas('Display')[0].frecuencia)}</b><span>Costo por clic</span><b class="num">${F.usd3(T.Display.costo / T.Display.clics)}</b></div>`
+      <div class="kv"><span>Clics</span><b class="num">${F.int(T.Display.clics)}</b><span>CTR</span><b class="num">${F.pct2(T.Display.clics / T.Display.imp)}</b>${olas('Display').map((o) => `<span>Usuarios ${OLL(o.ola)} · frecuencia</span><b class="num">${F.int(o.alcance)} · ${F.d1(o.frecuencia)}</b>`).join('')}<span>Costo por clic</span><b class="num">${F.usd3(T.Display.costo / T.Display.clics)}</b></div>`
   };
   const planTxt = { Meta: ['CPM $0.30–0.35', '15.0–17.5 M impresiones'], YouTube: ['CPM $0.60 · CPV $0.002', '7.5 M imp. · 2.25 M views'], TikTok: ['CPV $0.0015', '1.5 M views'], Display: ['CPM $0.50', '4.5 M impresiones'] };
   document.getElementById('flow').replaceChildren(...CH.map((c) => {
@@ -758,7 +759,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${metDiario} por día y canal">${g}</svg>`;
     const tp = tipFor(box);
     box.querySelectorAll('rect[data-i]').forEach((rc) => { const r = rows[+rc.dataset.i]; rc.addEventListener('pointermove', (ev) => tp.show(ev, [F.fecha(r.fecha) + (r.fecha === ultima && enCurso ? ' (en curso)' : ''), ...keys.map((k) => k + ': ' + (metDiario === 'costo' ? F.usd(r[k]) : F.int(r[k]))), ...(grp ? ['No se suma entre canales'] : ['Total: ' + (metDiario === 'costo' ? F.usd(r.tot) : F.int(r.tot))])])); rc.addEventListener('pointerleave', () => tp.hide()); });
-    document.getElementById('diario-nota').textContent = 'Eje en ' + (metDiario === 'costo' ? 'USD' : 'unidades') + '. Display inició el 16 nov. Meta y YouTube cambiaron de ola el 16 nov (W1-W2 → W3-W4).' + (enCurso ? ' El ' + F.fecha(ultima) + ' está en curso (barra más clara).' : '') + (metDiario === 'reproducciones' ? ' En Meta son reproducciones de video; en YouTube, views.' : '') + (grp ? ' Alcance diario en Meta y usuarios únicos en YouTube y Display. Los usuarios pueden repetirse entre canales y entre días, por eso no se suman: cada canal va en su propia barra.' : '');
+    document.getElementById('diario-nota').textContent = 'Eje en ' + (metDiario === 'costo' ? 'USD' : 'unidades') + '. Display inició el 16 nov. Meta y YouTube cambiaron de ola el 16 nov (Nov W1–W2 → Nov W3–W4) y el 1 dic iniciaron Dic W1–W2 con los nuevos cortes de 30, 15 y 10 segundos.' + (enCurso ? ' El ' + F.fecha(ultima) + ' está en curso (barra más clara).' : '') + (metDiario === 'reproducciones' ? ' En Meta son reproducciones de video; en YouTube, views.' : '') + (grp ? ' Alcance diario en Meta y usuarios únicos en YouTube y Display. Los usuarios pueden repetirse entre canales y entre días, por eso no se suman: cada canal va en su propia barra.' : '');
   };
   const segs = (id, fn) => { const s = document.getElementById(id); s.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (!b) return; s.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); fn(b.dataset.v); }); };
   segs('seg-met', (v) => { metDiario = v; drawDiario(); });
@@ -766,7 +767,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   // ---------- Hallazgos ----------
   const cmpRitmo = (c, k, meta) => { const av = T[c][k] / meta; return av / esperado; };
   const vids = Object.values(D.videos.reduce((a, r) => { const o = a[r.video] ||= { video: r.video, impresiones: 0, views: 0, q25: 0, q50: 0, q75: 0, q100: 0 }; ['impresiones', 'views', 'q25', 'q50', 'q75', 'q100'].forEach((k) => o[k] += r[k]); return a; }, {})).map((v) => ({ ...v, vtr: v.views / v.impresiones })).sort((a, b) => b.views - a.views);
-  const cres = Object.values(D.creativos.reduce((a, r) => { const o = a[r.creativo] ||= { creativo: r.creativo, impresiones: 0, interacciones: 0, alcance: 0, dias: 0 }; o.impresiones += r.impresiones; o.interacciones += r.interacciones; o.alcance += r.alcance; o.reproducciones = (o.reproducciones || 0) + (r.reproducciones || 0); o.dias++; return a; }, {})).map((c) => ({ ...c, tasa: c.interacciones / c.impresiones })).sort((a, b) => b.impresiones - a.impresiones);
+  const cres = Object.values(D.creativos.reduce((a, r) => { const o = a[r.creativo] ||= { creativo: r.creativo, url: r.url, impresiones: 0, interacciones: 0, alcance: 0, dias: 0 }; o.impresiones += r.impresiones; o.interacciones += r.interacciones; o.alcance += r.alcance; o.reproducciones = (o.reproducciones || 0) + (r.reproducciones || 0); o.dias++; return a; }, {})).map((c) => ({ ...c, tasa: c.interacciones / c.impresiones })).sort((a, b) => b.impresiones - a.impresiones);
   const ppv = cres.filter((c) => /^PPV/.test(c.creativo)), ppl = cres.filter((c) => /^PPL/.test(c.creativo));
   const tasa = (arr) => sum(arr, 'interacciones') / sum(arr, 'impresiones');
   const audMeta = D.audiencia.filter((a) => a.canal === 'Meta' && a.dimension === 'Región'), mgaMeta = (audMeta.find((a) => a.segmento === 'Managua') || {}).valor / sum(audMeta, 'valor');
@@ -787,12 +788,24 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const pesoChicos = sum(chicos, 'impresiones') / sum(D.display, 'impresiones');
     const ytE = D.audiencia.filter((a) => a.canal === 'YouTube' && a.dimension === 'Edad').filter((a) => a.segmento !== 'Desconocido'), vtrE = (re) => { const r = ytE.filter((a) => re.test(a.segmento)); return sum(r, 'extra') / sum(r, 'valor'); };
     const x = (a, b) => b ? nf(1).format(a / b) + ' veces' : '—';
+    const durV = (id) => +((VAD[id] || '').match(/(\d+)s/) || [0, 0])[1];
+    const vAgg = (f) => { const r = D.videos.filter(f); return { imp: sum(r, 'impresiones'), views: sum(r, 'views'), q25: sum(r, 'q25'), q100: sum(r, 'q100') }; };
+    const dCorto = vAgg((v) => v.fecha >= '2026-12-01' && VFMT[v.video] === 'Pantalla completa' && durV(v.video) <= 15), d30 = vAgg((v) => v.fecha >= '2026-12-01' && VFMT[v.video] === 'Pantalla completa' && durV(v.video) === 30), nLargo = vAgg((v) => v.fecha < '2026-12-01' && VFMT[v.video] === 'Pantalla completa');
+    const vt = (o) => o.imp ? o.views / o.imp : 0;
+    const crD = Object.values(D.creativos.filter((r) => r.fecha >= '2026-12-01' && /^PPV/.test(r.creativo)).reduce((a, r) => { const o = a[r.creativo] ||= { creativo: r.creativo, impresiones: 0, interacciones: 0 }; o.impresiones += r.impresiones; o.interacciones += r.interacciones; return a; }, {}));
+    const durC = (n) => +((n.match(/(\d+)s/) || [0, 0])[1]);
+    const cCorto = tasa(crD.filter((c) => durC(c.creativo) <= 15)), c30 = tasa(crD.filter((c) => durC(c.creativo) === 30)), cNov = tasa(cres.filter((c) => /^PPV/.test(c.creativo) && durC(c.creativo) >= 48));
+    const oM = olas('Meta'), mDic = oM.find((o) => o.ola === 'DIC W1-W2'), mNov = oM.find((o) => o.ola === 'W3-W4');
+    const diasDic = days('2026-12-01', ultima) + 1;
     return [
       ['Producto', COL.Meta, `El spot de <b>Agua ${tG >= tM ? 'Gasificada' : 'Mineral'}</b> genera más conversación: <b>${F.pct2(Math.max(tG, tM))}</b> de interacción en Meta contra ${F.pct2(Math.min(tG, tM))} del de ${tG >= tM ? 'Mineral' : 'Gasificada'}, y en YouTube retiene al <b>${F.pct(comp(vf('Pantalla completa', 'Agua Gasificada')))}</b> hasta el final.`, `Explorar territorios propios para ${tG >= tM ? 'Gasificada' : 'Mineral'} (comidas, reuniones y momentos de pausa) con piezas dedicadas, sin perder el mensaje de calidad.`],
       ['Formato en Meta', COL.Meta, `Los <b>spots en video</b> interactúan al <b>${F.pct2(tasa(ppv))}</b> y las piezas estáticas al <b>${F.pct2(tasa(ppl))}</b>: <b>${x(tasa(ppv), tasa(ppl))}</b> más respuesta. El estático aporta cobertura, el video construye marca.`, 'Mantener el video como pieza principal de interacción y usar el estático solo para frecuencia y recordación de empaque.'],
       ['YouTube', COL.YouTube, `La <b>pantalla completa</b> logra un VTR de <b>${F.pct1(vtr(pc))}</b> y el <b>${F.pct(comp(pc))}</b> de quienes empiezan la ven completa; los <b>Shorts</b>, <b>${F.pct1(vtr(sh))}</b> y ${F.pct(comp(sh))}. La historia de calidad necesita tiempo de pantalla.`, 'Concentrar inversión en pantalla completa y reservar los Shorts para recordación con un mensaje más corto y directo.'],
       ['Display', COL.Display, `Los formatos grandes (300x600, 300x1050, 120x600, 580x400, 320x100 y adaptable) logran un CTR de <b>${F.pct2(ctr(grandes))}</b>, <b>${x(ctr(grandes), ctr(chicos))}</b> los banners pequeños (${F.pct2(ctr(chicos))}), que aún reciben el <b>${F.pct(pesoChicos)}</b> de las impresiones.`, 'Mover peso de los banners de 320x50, 300x50 y 468x60 hacia formatos grandes y adaptables.'],
       ['Momento de consumo', '#0f9fb5', `El fin de semana es el momento de mayor conexión en Meta (<b>${F.pct2(finde)}</b> de interacción de viernes a domingo frente a ${F.pct2(semana)} entre semana) y el lunes, el de Display (CTR de <b>${F.pct2(lun)}</b> frente a ${F.pct2(resto)} el resto de la semana).`, 'Mensajes de hidratación para salidas y actividad de fin de semana en Meta, y de regreso a la rutina (oficina, estudio) los lunes en Display.'],
+      ['Nuevos cortes en YouTube', COL.YouTube, `En sus primeros ${diasDic} días, los <b>cortes de 10, 13 y 15 segundos</b> en pantalla completa logran un VTR de <b>${F.pct1(vt(dCorto))}</b>, frente a ${F.pct1(vt(d30))} del corte de 30 segundos y ${F.pct1(vt(nLargo))} de las versiones de 48 y 49 segundos en noviembre: el mensaje corto se ve más.`, 'Dar más peso a los cortes de 10 a 15 segundos para sumar views completas y dejar el de 30 segundos para contar la historia del sello de calidad.'],
+      ['Nuevos cortes en Meta', COL.Meta, `Los spots de <b>10 a 15 segundos</b> interactúan al <b>${F.pct2(cCorto)}</b> y el de 30 segundos al ${F.pct2(c30)}: los cortes más breves igualan la respuesta del de 30 segundos con la mitad del tiempo en pantalla.`, 'Rotar los cortes por semana para sostener la frescura creativa y usar el de 30 segundos como pieza principal de alcance.'],
+      ['Ola de diciembre', COL.Meta, `Dic W1–W2 arrancó con un <b>CPM de ${F.usd(mDic ? mDic.cpm : 0)}</b> en Meta, ${mDic && mNov ? F.pct(1 - mDic.cpm / mNov.cpm) + ' más eficiente' : ''} que Nov W3–W4 (${F.usd(mNov ? mNov.cpm : 0)}), y ya llega a <b>${F.int(mDic ? mDic.alcance : 0)}</b> usuarios con una frecuencia de ${F.d2(mDic ? mDic.frecuencia : 0)}.`, 'Aprovechar el costo más bajo de diciembre para ampliar cobertura con los nuevos cortes y llegar con más presencia a las fiestas de fin de año.'],
       ['Audiencia', COL.YouTube, `En YouTube, los mayores de 55 años ven el video al <b>${F.pct1(vtrE(/^(55|65)/))}</b> de sus impresiones, frente a <b>${F.pct1(vtrE(/^(18|25|35)/))}</b> de 18 a 44, una señal de que el mensaje de calidad y pureza conecta con ellos.`, 'Crear una versión con enfoque en salud y bienestar familiar para mayores de 55, y piezas más dinámicas para los jóvenes.']
     ];
   })();
@@ -832,7 +845,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   const tts = [['Views', F.int(T.TikTok.views)], ['Inversión', F.usd(T.TikTok.costo)], ['CPV', F.usd4(T.TikTok.costo / T.TikTok.views)], ['Me gusta', F.int(T.TikTok.likes)], ['Visitas al perfil', F.int(T.TikTok.perfil)], ['Nuevos seguidores', F.int(T.TikTok.seg)]];
   document.getElementById('tt-stats').innerHTML = tts.map(([a, b]) => `<div><small>${a}</small><b class="num">${b}</b></div>`).join('');
   document.getElementById('tt-logo').innerHTML = LOGO.TikTok;
-  const VC = { 'Agua Mineral': 'var(--c-min)', 'Agua Gasificada': 'var(--c-gas)' }, VIDS = ['Agua Mineral', 'Agua Gasificada'], OLAS = ['W1-W2', 'W3-W4'];
+  const VC = { 'Agua Mineral': 'var(--c-min)', 'Agua Gasificada': 'var(--c-gas)' }, VIDS = ['Agua Mineral', 'Agua Gasificada'], OLAS = ['W1-W2', 'W3-W4', 'DIC W1-W2'];
   const drawTT = () => {
     // Views por bloque (barras agrupadas)
     const box = document.getElementById('tt-c-views'), W = Math.max(box.clientWidth, 260), H = 220, m = { t: 18, r: 8, b: 26, l: 46 };
@@ -841,11 +854,11 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     let g = ''; for (let k = 0; k <= 4; k++) { const v = max / 1.15 * k / 4; g += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"></line><text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${F.M(v)}</text>`; }
     OLAS.forEach((o, i) => { const x0 = m.l + i * gw + gw / 2 - bw - 3;
       VIDS.forEach((v, j) => { const x = x0 + j * (bw + 6), vv = val(v, o); g += `<rect data-o="${o}" data-v="${v}" x="${x}" y="${y(vv)}" width="${bw}" height="${Math.max(1, y(0) - y(vv))}" rx="5" style="fill:${VC[v]}"></rect><text x="${x + bw / 2}" y="${y(vv) - 5}" text-anchor="middle" style="fill:var(--fg);font-weight:700;font-size:10.5px">${F.M(vv)}</text>`; });
-      g += `<text x="${m.l + i * gw + gw / 2}" y="${H - 8}" text-anchor="middle" style="font-weight:700">${o.replace('-', '–')}</text>`; });
+      g += `<text x="${m.l + i * gw + gw / 2}" y="${H - 8}" text-anchor="middle" style="font-weight:700">${OLL(o)}</text>`; });
     box.innerHTML = `<div class="tt-keys">${VIDS.map((v) => `<span style="--c:${VC[v]}">${v}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Views de TikTok por bloque y video">${g}</svg>`;
     const tp = tipFor(box);
     box.querySelectorAll('rect[data-v]').forEach((r) => { const d = D.tiktok.find((x) => x.video === r.dataset.v && x.ola === r.dataset.o);
-      r.addEventListener('pointermove', (ev) => tp.show(ev, [d.video + ' · ' + d.ola.replace('-', '–'), 'Views: ' + F.int(d.views), 'Inversión: ' + F.usd(d.costo), 'CPV: ' + F.usd4(d.costo / d.views), 'Me gusta: ' + (d.likes == null ? '—' : F.int(d.likes)), 'Seguidores: ' + F.int(d.seguidores)])); r.addEventListener('pointerleave', () => tp.hide()); });
+      r.addEventListener('pointermove', (ev) => tp.show(ev, [d.video + ' · ' + OLL(d.ola), 'Views: ' + F.int(d.views), 'Inversión: ' + F.usd(d.costo), 'CPV: ' + F.usd4(d.costo / d.views), 'Me gusta: ' + (d.likes == null ? '—' : F.int(d.likes)), 'Seguidores: ' + F.int(d.seguidores)])); r.addEventListener('pointerleave', () => tp.hide()); });
     // Reparto de views (dona)
     const mixBox = document.getElementById('tt-c-mix'), parts = VIDS.map((v) => ({ k: v, v: sum(D.tiktok.filter((r) => r.video === v), 'views'), c: VC[v] })), tot = sum(parts, 'v');
     const S = 170, R1 = 78, R0 = 52; let a0 = -Math.PI / 2, paths = '';
@@ -866,12 +879,12 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   };
   let ttDim = 'edad', ttOla = 'W1-W2';
   const bfSide = (v, dir) => `<div class="bf-side ${dir}" style="--c:${VC[v]}"><h4><i></i>${v}</h4><div class="bf-rows" data-v="${v}"></div></div>`;
-  document.getElementById('tt-aud').innerHTML = `<div class="bf-ctl"><span class="seg" id="seg-ttdim"><button type="button" data-v="edad" aria-pressed="true">Edad</button><button type="button" data-v="region" aria-pressed="false">Región</button></span><span class="seg" id="seg-ttola"><button type="button" data-v="W1-W2" aria-pressed="true">W1–W2</button><button type="button" data-v="W3-W4" aria-pressed="false">W3–W4</button></span></div>`
+  document.getElementById('tt-aud').innerHTML = `<div class="bf-ctl"><span class="seg" id="seg-ttdim"><button type="button" data-v="edad" aria-pressed="true">Edad</button><button type="button" data-v="region" aria-pressed="false">Región</button></span><span class="seg" id="seg-ttola"><button type="button" data-v="W1-W2" aria-pressed="true">Nov W1–W2</button><button type="button" data-v="W3-W4" aria-pressed="false">Nov W3–W4</button><button type="button" data-v="DIC W1-W2" aria-pressed="false">Dic W1–W2</button></span></div>`
     + bfSide('Agua Gasificada', 'l')
     + `<img class="bf-prod" src="img/foot_lata.png?v=3" alt="Lata Fuente Pura Agua Mineral Gasificada"><img class="bf-prod" src="img/foot_botella.png?v=3" alt="Botella Fuente Pura Agua Mineral">`
     + bfSide('Agua Mineral', 'r');
   const drawBF = () => {
-    const data = VIDS.map((v) => D.tiktok_aud[ttDim][v][ttOla]);
+    const data = VIDS.map((v) => D.tiktok_aud[ttDim][v][ttOla] || {});
     const cats = [...new Set(data.flatMap((o) => Object.keys(o)))];
     if (ttDim === 'region') cats.sort((a, b) => a === 'Otros' ? 1 : b === 'Otros' ? -1 : (data[1][b] || 0) - (data[1][a] || 0));
     const mx = Math.max(...data.flatMap((o) => Object.values(o)));
@@ -914,7 +927,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   const nombre = (n) => n.replace(/_/g, ' ');
   const CAR = { MP_CALIDAD_V1: ['MP_CALIDAD_V1_1', 'MP_CALIDAD_2'], MP_CALIDAD_V2: ['MP_CALIDAD_V2_1', 'MP_CALIDAD_2'] };
   document.getElementById('cre-meta').replaceChildren(...cres.map((c, i) => { const [f, col] = FMT(c.creativo), a = el('article', 'cre');
-    a.innerHTML = `<div class="thumb" role="img" aria-label="Pieza ${c.creativo}"><div class="ph">Fuente Pura · ${nombre(c.creativo)}</div>${CAR[c.creativo] ? `<div class="mp-car" tabindex="0" aria-label="Carrusel de ${CAR[c.creativo].length} imágenes">${CAR[c.creativo].map((src, j) => `<img src="img/${src}.jpg" alt="${nombre(c.creativo)}, imagen ${j + 1}">`).join('')}</div><div class="mp-dots">${CAR[c.creativo].map((_, j) => `<button type="button" aria-label="Imagen ${j + 1}" aria-pressed="${j === 0}"></button>`).join('')}</div>` : `<div style="position:absolute;inset:0;background:url('img/${c.creativo}.jpg') center / cover no-repeat"></div>`}<span class="rank">#${i + 1}</span>${/^PPV/.test(c.creativo) ? '<span class="play" aria-hidden="true"></span>' : ''}</div>
+    a.innerHTML = `<div class="thumb" role="img" aria-label="Pieza ${c.creativo}"><div class="ph">Fuente Pura · ${nombre(c.creativo)}</div>${CAR[c.creativo] ? `<div class="mp-car" tabindex="0" aria-label="Carrusel de ${CAR[c.creativo].length} imágenes">${CAR[c.creativo].map((src, j) => `<img src="img/${src}.jpg" alt="${nombre(c.creativo)}, imagen ${j + 1}">`).join('')}</div><div class="mp-dots">${CAR[c.creativo].map((_, j) => `<button type="button" aria-label="Imagen ${j + 1}" aria-pressed="${j === 0}"></button>`).join('')}</div>` : `<div style="position:absolute;inset:0;background:url('img/${c.creativo}.jpg') center / cover no-repeat${c.url ? `, url('${c.url}') center / cover no-repeat` : ''}"></div>`}<span class="rank">#${i + 1}</span>${/^PPV/.test(c.creativo) ? '<span class="play" aria-hidden="true"></span>' : ''}</div>
       <div class="cre-body"><span class="fmt" style="--c:${col}">${f}</span><div class="cre-name">${nombre(c.creativo)}</div>${statRows([['Impresiones', F.M(c.impresiones)], ['Interacciones', F.int(c.interacciones)], ['% interacción', F.pct2(c.tasa)], ...(/^PPV/.test(c.creativo) ? [['Reproducciones', F.M(c.reproducciones)], ['% reproducción', F.pct1(c.reproducciones / c.impresiones)]] : [])])}</div>`; return a; }));
   document.querySelectorAll('#cre-meta .mp-car').forEach((car) => { const dots = [...car.parentElement.querySelectorAll('.mp-dots button')];
     const set = () => { const k = Math.round(car.scrollLeft / car.clientWidth); dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === k))); };
@@ -927,7 +940,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const qs = [v.q25, v.q50, v.q75, v.q100].map((q) => q / v.views);
     a.innerHTML = `<div class="thumb wide" style="background-image:url('https://i.ytimg.com/vi/${v.video}/hqdefault.jpg'), url('img/${VIMG[VNOM[v.video]]}.jpg')" role="img" aria-label="Miniatura del video ${VNOM[v.video]}"><span class="rank">YouTube #${i + 1}</span><span class="play" aria-hidden="true"></span></div>
       <div class="cre-body" style="--c:var(--c-yt)"><span class="fmt">${VFMT[v.video] === 'Short' ? 'Short · 9:16' : 'Pantalla completa'}</span><div class="cre-name">${VAD[v.video].replace(/_/g, " ")}<small style="display:block;font-weight:600;color:var(--muted);font-size:10.5px">${VNOM[v.video]} · ${v.video}</small></div>${statRows([['Impresiones', F.M(v.impresiones)], ['Views', F.int(v.views)], ['VTR', F.pct1(v.vtr)]])}
-      <div class="qbar" role="img" aria-label="Retención: ${qs.map((q, j) => ['25', '50', '75', '100'][j] + '% ' + F.pct(q)).join(', ')}" onclick="event.preventDefault();event.stopPropagation()">${qs.map((q, j) => `<div class="qcol" data-n="${[v.q25, v.q50, v.q75, v.q100][j]}" data-q="${q}" data-p="${['25', '50', '75', '100'][j]}"><b class="num">${F.pct(q)}</b><i style="height:${Math.max(3, q * 100)}%"></i></div>`).join('')}</div><div class="qlab"><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>`; return a; }));
+      <div class="qbar" role="img" aria-label="Retención: ${qs.map((q, j) => ['25', '50', '75', '100'][j] + '% ' + F.pct(q)).join(', ')}" onclick="event.preventDefault();event.stopPropagation()">${qs.map((q, j) => `<div class="qcol" data-n="${[v.q25, v.q50, v.q75, v.q100][j]}" data-q="${q}" data-p="${['25', '50', '75', '100'][j]}"><b class="num">${F.pct(q)}</b><i style="height:${Math.max(3, q * 100)}%"></i></div>`).join('')}</div><div class="qlab"><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><small class="cutl">En pauta: ${[...new Set(D.videos.filter((r) => r.video === v.video && r.impresiones).map((r) => OLL(r.fecha <= '2026-11-15' ? 'W1-W2' : r.fecha <= '2026-11-30' ? 'W3-W4' : 'DIC W1-W2')))].join(' · ')}</small></div>`; return a; }));
   const ytBox = document.getElementById('cre-yt'); ytBox.style.position = 'relative';
   const tpq = tipFor(ytBox);
   ytBox.querySelectorAll('.qcol').forEach((qc) => { const on = (ev) => { ev.preventDefault(); tpq.show(ev, ['Llegaron al ' + qc.dataset.p + '% del video', F.int(+qc.dataset.n) + ' usuarios', F.pct1(+qc.dataset.q) + ' de las views']); }; qc.addEventListener('pointermove', on); qc.addEventListener('pointerdown', on); qc.addEventListener('pointerleave', () => tpq.hide()); });
@@ -936,8 +949,9 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   document.getElementById('cre-yt').append(...ttv.map((v, i) => { const a = el('a', 'cre'); a.href = v.url; a.target = '_blank'; a.rel = 'noopener';
     a.innerHTML = `<div class="thumb wide" style="background-image:url('img/${ttImg[v.video]}.jpg')" role="img" aria-label="Video ${v.video}"><span class="rank">TikTok #${i + 1}</span><span class="play" aria-hidden="true"></span></div>
       <div class="cre-body" style="--c:var(--c-tt)"><span class="fmt">TikTok</span><div class="cre-name">${v.video}<small style="display:block;font-weight:600;color:var(--muted);font-size:10.5px">Fuente Pura en TikTok</small></div>${statRows([['Views', F.M(v.views)], ['Me gusta', F.int(v.likes)], ['CPV', F.usd4(v.costo / v.views)]])}
-      ${(() => { const q = ['W1-W2', 'W3-W4'].map((o) => (D.tiktok.find((r) => r.video === v.video && r.ola === o) || {}).views || 0), mx = Math.max(...q) || 1;
-        return `<small class="qt">Views por bloque</small><div class="qbar" style="grid-template-columns:repeat(2,1fr)" role="img" aria-label="Views W1-W2 ${F.int(q[0])}, W3-W4 ${F.int(q[1])}">${q.map((x) => `<div class="qcol"><b class="num">${F.M(x)}</b><i style="height:${Math.max(3, x / mx * 100)}%"></i></div>`).join('')}</div><div class="qlab" style="grid-template-columns:repeat(2,1fr)"><span>W1–W2</span><span>W3–W4</span></div>`; })()}</div>`; return a; }));
+      ${(() => { const q = OLAS.map((o) => (D.tiktok.find((r) => r.video === v.video && r.ola === o) || {}).views || 0), mx = Math.max(...q) || 1;
+        return `<small class="qt">Views por bloque</small><div class="qbar" style="grid-template-columns:repeat(3,1fr)" role="img" aria-label="${OLAS.map((o, j) => 'Views ' + OLL(o) + ' ' + F.int(q[j])).join(', ')}">${q.map((x) => `<div class="qcol"><b class="num">${F.M(x)}</b><i style="height:${Math.max(3, x / mx * 100)}%"></i></div>`).join('')}</div><div class="qlab" style="grid-template-columns:repeat(3,1fr)">${OLAS.map((o) => `<span>${OLL(o)}</span>`).join('')}</div>`
+          + (() => { const pz = D.tt_piezas.filter((r) => r.ola === 'DIC W1-W2' && r.video === v.video); return `<small class="cutl">Cortes Dic: ${pz.length ? pz.map((r) => `<b>${r.pieza.replace(v.video + ' ', '').replace('seg', ' s')}</b> ${r.views ? F.M(r.views) : 'sin entrega'}`).join(' · ') : '—'}</small>`; })(); })()}</div>`; return a; }));
   const SERIES = [
     { id: '7', animado: true, nombre: 'Lata y botella', formatos: ['580x400', '336x280', '300x250', '250x360', '250x250', '240x400', '200x200'] },
     { id: '8', animado: true, nombre: 'Lata', formatos: ['580x400_anim_lata', '336x280_anim_lata', '300x250_anim_lata', '250x360_anim_lata', '250x250_anim_lata', '240x400_anim_lata', '200x200_anim_lata'] },

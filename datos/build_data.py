@@ -2,25 +2,26 @@
 import json, collections, os, re, sys
 D0 = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D0)
 import hoja as H
-W12, W34 = H.W12, H.W34
-ola = lambda f: W12 if f <= '2026-11-15' else W34
+W12, W34, DIC12 = H.W12, H.W34, H.DIC12
+ola = lambda f: W12 if f <= '2026-11-15' else W34 if f <= '2026-11-30' else DIC12
 L = lambda t: [l.split() for l in t.strip().split('\n')]
 diario = []
 for f, a, i, e, v, t, c in L(H.META): diario.append(dict(canal='Meta', fecha=f, ola=ola(f), alcance=int(a), impresiones=int(i), interacciones=int(e), reproducciones=int(v), thruplays=int(t), costo=float(c)))
 for f, u, i, v, c, k, q1, q2, q3, q4 in L(H.YT): diario.append(dict(canal='YouTube', fecha=f, ola=ola(f), alcance=int(u), impresiones=int(i), reproducciones=int(v), clics=int(k), costo=float(c), q25=int(q1), q50=int(q2), q75=int(q3), q100=int(q4)))
-for f, u, i, c, k in L(H.GDN): diario.append(dict(canal='Display', fecha=f, ola=W34, alcance=int(u), impresiones=int(i), clics=int(k), costo=float(c)))
+for f, u, i, c, k in L(H.GDN): diario.append(dict(canal='Display', fecha=f, ola=ola(f), alcance=int(u), impresiones=int(i), clics=int(k), costo=float(c)))
 olas = [dict(canal=c, ola=o, alcance=a, frecuencia=f, cpm=m) for c, o, a, f, m in H.OLAS]
 tiktok = [dict(ola=o, video=v, views=vw, perfil=p, seguidores=s, costo=c, likes=l, url=H.TT_URL[v]) for o, v, vw, p, s, c, l in H.TIKTOK]
+tt_piezas = [dict(ola=o, pieza=pz, video=v, views=vw, perfil=p, seguidores=s, costo=c, likes=l, url=u) for o, pz, v, vw, p, s, c, l, u in H.TT_PIEZAS]
 creativos = []
 for line in H.META_CRE.split('\n'):
     d, rest = line.split('|')
     for it in rest.split(';'):
-        n, a, i, e, *v = it.split(); creativos.append(dict(fecha='2026-11-' + d, creativo=n, alcance=int(a), impresiones=int(i), interacciones=int(e), reproducciones=int(v[0]) if v else None))
+        n, a, i, e, *v = it.split(); creativos.append(dict(fecha='2026-' + d, url=H.CRE_URL.get(n, ''), creativo=n, alcance=int(a), impresiones=int(i), interacciones=int(e), reproducciones=int(v[0]) if v else None))
 videos = []
 for line in H.YT_VID.split('\n'):
     d, rest = line.split('|')
-    for vid, it in zip(H.YT_IDS, rest.split(';')):
-        i, vw, a, b, c, e = map(int, it.split()); videos.append(dict(fecha='2026-11-' + d, video=vid, impresiones=i, views=vw, q25=a, q50=b, q75=c, q100=e))
+    for it in rest.split(';'):
+        vid, *nums = it.split(); i, vw, a, b, c, e = map(int, nums); videos.append(dict(fecha='2026-' + d, video=vid, impresiones=i, views=vw, q25=a, q50=b, q75=c, q100=e))
 # Display por banner: nombre en Google Ads -> archivo de imagen en img/display
 IMG = {'Adaptable': '1600x837_adapt', '120x600_1': '160x600', '120x600_3': '160x600_2', '120x600_5': '160x600_4', '930x90': '970x90'}
 tot = collections.OrderedDict()
@@ -48,6 +49,6 @@ aud += [dict(canal='Meta', dimension='Región', segmento=reg(k), valor=v, extra=
 for dim, rows, fn in (('Género', H.YT_GEN, G.get), ('Edad', H.YT_EDAD, age), ('Región', H.YT_REG, reg)): aud += [dict(canal='YouTube', dimension=dim, segmento=fn(k), valor=im, extra=vw) for k, vw, im in rows]
 for dim, rows, fn in (('Género', H.GDN_GEN, G.get), ('Edad', H.GDN_EDAD, age), ('Región', H.GDN_REG, reg)): aud += [dict(canal='Display', dimension=dim, segmento=fn(k), valor=im, extra=ck) for k, im, ck in rows]
 ult = max(r['fecha'] for r in diario)
-out = dict(actualizado=ult, diario=diario, olas=olas, tiktok=tiktok, creativos=creativos, videos=videos, display=display, audiencia=aud, tiktok_aud=dict(edad=H.TT_EDAD, region=H.TT_REG))
+out = dict(actualizado=ult, diario=diario, olas=olas, tiktok=tiktok, tt_piezas=tt_piezas, yt_meta=H.YT_META, creativos=creativos, videos=videos, display=display, audiencia=aud, tiktok_aud=dict(edad=H.TT_EDAD, region=H.TT_REG))
 open(os.path.join(D0, '..', 'datos.js'), 'w', encoding='utf-8').write('window.FP_DATA = ' + json.dumps(out, ensure_ascii=False) + ';\n')
 print('diario', len(diario), 'creativos', len(creativos), 'videos', len(videos), 'display', len(display), 'sin imagen', [d['nombre'] for d in display if not d['img']])
