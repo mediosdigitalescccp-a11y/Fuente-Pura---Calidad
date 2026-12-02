@@ -557,7 +557,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   </footer>
 </main>
 
-<script src="datos.js?v=202612022200"></script>
+<script src="datos.js?v=202612022300"></script>
 <script>
 (() => {
   const D = window.FP_DATA;
@@ -944,14 +944,20 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   const ytBox = document.getElementById('cre-yt'); ytBox.style.position = 'relative';
   const tpq = tipFor(ytBox);
   ytBox.querySelectorAll('.qcol').forEach((qc) => { const on = (ev) => { ev.preventDefault(); tpq.show(ev, ['Llegaron al ' + qc.dataset.p + '% del video', F.int(+qc.dataset.n) + ' usuarios', F.pct1(+qc.dataset.q) + ' de las views']); }; qc.addEventListener('pointermove', on); qc.addEventListener('pointerdown', on); qc.addEventListener('pointerleave', () => tpq.hide()); });
-  const ttv = Object.values(D.tiktok.reduce((a, r) => { const o = a[r.video] ||= { video: r.video, views: 0, costo: 0, likes: 0, perfil: 0, seguidores: 0, url: r.url }; ['views', 'costo', 'likes', 'perfil', 'seguidores'].forEach((k) => o[k] += r[k] || 0); return a; }, {})).sort((a, b) => b.views - a.views);
+  const NOV = ['W1-W2', 'W3-W4'];
   const ttImg = { 'Agua Mineral': 'PPV_SPOT_CALIDAD_MINERAL_48s', 'Agua Gasificada': 'PPV_SPOT_CALIDAD_GASIFICADA_50s' };
+  const ttv = Object.values(D.tiktok.filter((r) => NOV.includes(r.ola)).reduce((a, r) => { const o = a[r.video] ||= { video: r.video, views: 0, costo: 0, likes: 0, perfil: 0, seguidores: 0, url: r.url }; ['views', 'costo', 'likes', 'perfil', 'seguidores'].forEach((k) => o[k] += r[k] || 0); return a; }, {})).sort((a, b) => b.views - a.views);
   document.getElementById('cre-yt').append(...ttv.map((v, i) => { const a = el('a', 'cre'); a.href = v.url; a.target = '_blank'; a.rel = 'noopener';
     a.innerHTML = `<div class="thumb wide" style="background-image:url('img/${ttImg[v.video]}.jpg')" role="img" aria-label="Video ${v.video}"><span class="rank">TikTok #${i + 1}</span><span class="play" aria-hidden="true"></span></div>
-      <div class="cre-body" style="--c:var(--c-tt)"><span class="fmt">TikTok</span><div class="cre-name">${v.video}<small style="display:block;font-weight:600;color:var(--muted);font-size:10.5px">Fuente Pura en TikTok</small></div>${statRows([['Views', F.M(v.views)], ['Me gusta', F.int(v.likes)], ['CPV', F.usd4(v.costo / v.views)]])}
-      ${(() => { const q = OLAS.map((o) => (D.tiktok.find((r) => r.video === v.video && r.ola === o) || {}).views || 0), mx = Math.max(...q) || 1;
-        return `<small class="qt">Views por bloque</small><div class="qbar" style="grid-template-columns:repeat(3,1fr)" role="img" aria-label="${OLAS.map((o, j) => 'Views ' + OLL(o) + ' ' + F.int(q[j])).join(', ')}">${q.map((x) => `<div class="qcol"><b class="num">${F.M(x)}</b><i style="height:${Math.max(3, x / mx * 100)}%"></i></div>`).join('')}</div><div class="qlab" style="grid-template-columns:repeat(3,1fr)">${OLAS.map((o) => `<span>${OLL(o)}</span>`).join('')}</div>`
-          + (() => { const pz = D.tt_piezas.filter((r) => r.ola === 'DIC W1-W2' && r.video === v.video); return `<small class="cutl">Cortes Dic: ${pz.length ? pz.map((r) => `<span class="cutlk" role="link" tabindex="0" title="Ver ${r.pieza}" onclick="event.preventDefault();event.stopPropagation();window.open('${r.url}','_blank','noopener')"><b>${r.pieza.replace(v.video + ' ', '').replace('seg', ' s')}</b> ${r.views ? F.M(r.views) : 'sin entrega'}</span>`).join(' · ') : '—'}</small>`; })(); })()}</div>`; return a; }));
+      <div class="cre-body" style="--c:var(--c-tt)"><span class="fmt">TikTok · publicado</span><div class="cre-name">${v.video}<small style="display:block;font-weight:600;color:var(--muted);font-size:10.5px">Fuente Pura en TikTok · noviembre</small></div>${statRows([['Views', F.M(v.views)], ['Me gusta', F.int(v.likes)], ['CPV', F.usd4(v.costo / v.views)]])}
+      ${(() => { const q = NOV.map((o) => (D.tiktok.find((r) => r.video === v.video && r.ola === o) || {}).views || 0), mx = Math.max(...q) || 1;
+        return `<small class="qt">Views por bloque</small><div class="qbar" style="grid-template-columns:repeat(2,1fr)" role="img" aria-label="${NOV.map((o, j) => 'Views ' + OLL(o) + ' ' + F.int(q[j])).join(', ')}">${q.map((x) => `<div class="qcol"><b class="num">${F.M(x)}</b><i style="height:${Math.max(3, x / mx * 100)}%"></i></div>`).join('')}</div><div class="qlab" style="grid-template-columns:repeat(2,1fr)">${NOV.map((o) => `<span>${OLL(o)}</span>`).join('')}</div>`; })()}</div>`; return a; }));
+  // Cortes de diciembre: dark posts (no publicados en el perfil de TikTok), con link al video en Drive
+  const dark = D.tt_piezas.filter((r) => r.ola === 'DIC W1-W2' && r.views > 0).sort((a, b) => b.views - a.views);
+  document.getElementById('cre-yt').append(...dark.map((v, i) => { const a = el('a', 'cre'); a.href = v.url; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = `<div class="thumb wide" style="background-image:url('img/${ttImg[v.video]}.jpg')" role="img" aria-label="Video ${v.pieza}"><span class="rank">TikTok dark post #${i + 1}</span><span class="play" aria-hidden="true"></span></div>
+      <div class="cre-body" style="--c:var(--c-tt)"><span class="fmt">TikTok · dark post</span><div class="cre-name">${v.pieza}<small style="display:block;font-weight:600;color:var(--muted);font-size:10.5px">Dic W1–W2 · video en Drive</small></div>${statRows([['Views', F.int(v.views)], ['Me gusta', F.int(v.likes)], ['CPV', v.costo ? F.usd4(v.costo / v.views) : '—']])}
+      ${(() => { const tot = sum(dark, 'views'), sh = v.views / tot; return `<small class="qt">Peso en las views de diciembre</small><div class="qbar" style="grid-template-columns:1fr" role="img" aria-label="${F.pct(sh)} de las views de los dark posts de diciembre"><div class="qcol"><b class="num">${F.pct(sh)}</b><i style="height:${Math.max(3, sh * 100)}%"></i></div></div><div class="qlab" style="grid-template-columns:1fr"><span>${F.int(v.perfil)} visitas al perfil · ${F.int(v.seguidores)} nuevos seguidores</span></div>`; })()}</div>`; return a; }));
   const SERIES = [
     { id: '7', animado: true, nombre: 'Lata y botella', formatos: ['580x400', '336x280', '300x250', '250x360', '250x250', '240x400', '200x200'] },
     { id: '8', animado: true, nombre: 'Lata', formatos: ['580x400_anim_lata', '336x280_anim_lata', '300x250_anim_lata', '250x360_anim_lata', '250x250_anim_lata', '240x400_anim_lata', '200x200_anim_lata'] },
