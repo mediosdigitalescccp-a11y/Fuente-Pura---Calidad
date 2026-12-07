@@ -754,7 +754,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
       if (grp) { const sw = w / keys.length; keys.forEach((k, j) => { if (!r[k]) return; g += `<rect x="${x + j * sw + 0.5}" y="${y(r[k])}" width="${sw - 1}" height="${y(0) - y(r[k])}" rx="2" style="fill:${COL[k]};opacity:${op}"></rect>`; }); }
       else keys.forEach((k) => { if (!r[k]) return; g += `<rect x="${x}" y="${y(acc + r[k])}" width="${w}" height="${y(acc) - y(acc + r[k])}" style="fill:${COL[k]};opacity:${op}"></rect>`; acc += r[k]; });
       g += `<text x="${x + w / 2}" y="${H - 8}" text-anchor="middle">${F.fecha(r.fecha).replace(' nov', '')}</text>`;
-      if (bw > 34 && !grp) g += `<text x="${x + w / 2}" y="${y(r.tot) - 6}" text-anchor="middle" style="fill:var(--fg);font-weight:700;font-size:10.5px">${fmt(r.tot)}</text>`;
+      if (bw > 26 && !grp) { const lb = metDiario === 'costo' ? '$' + Math.round(r.tot) : r.tot >= 1e6 ? (r.tot / 1e6).toFixed(2) + 'M' : r.tot >= 1e3 ? Math.round(r.tot / 1e3) + 'K' : String(Math.round(r.tot)); const fs = Math.min(10.5, (bw - 2) / (lb.length * 0.62)); g += `<text x="${x + w / 2}" y="${y(r.tot) - 6}" text-anchor="middle" style="fill:var(--fg);font-weight:700;font-size:${fs.toFixed(1)}px">${lb}</text>`; }
       g += `<rect data-i="${i}" x="${m.l + i * bw}" y="${m.t}" width="${bw}" height="${H - m.t - m.b}" style="fill:transparent"></rect>`; });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${metDiario} por día y canal">${g}</svg>`;
     const tp = tipFor(box);
