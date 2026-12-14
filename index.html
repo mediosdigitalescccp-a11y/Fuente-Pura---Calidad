@@ -558,7 +558,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   </footer>
 </main>
 
-<script src="datos.js?v=202612072100"></script>
+<script src="datos.js?v=202612141500"></script>
 <script>
 (() => {
   const D = window.FP_DATA;
@@ -1002,7 +1002,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     const rows = D.diario.filter((r) => detCanal === 'todos' || r.canal === detCanal).sort((a, b) => a.fecha.localeCompare(b.fecha) || CH.indexOf(a.canal) - CH.indexOf(b.canal));
     const dash = (v, f) => v === undefined || v === null ? '—' : f(v);
     document.getElementById('tbl').innerHTML = '<thead><tr><th>Fecha</th><th>Canal</th><th>Ola</th><th>Alcance / usuarios</th><th>Impresiones</th><th>Interacciones</th><th>Views / reprod.</th><th>Clics</th><th>Inversión</th><th>CPM</th></tr></thead><tbody>' +
-      rows.map((r) => `<tr class="${r.fecha === ultima && enCurso ? 'partial' : ''}"><td>${F.fecha(r.fecha)}</td><td><span class="dot" style="--c:${COL[r.canal]}"></span>${r.canal}</td><td>${r.ola}</td><td class="num">${F.int(r.alcance)}</td><td class="num">${F.int(r.impresiones)}</td><td class="num">${dash(r.interacciones, F.int)}</td><td class="num">${dash(r.reproducciones, F.int)}</td><td class="num">${dash(r.clics, F.int)}</td><td class="num">${F.usd(r.costo)}</td><td class="num">${F.usd(r.costo / r.impresiones * 1000)}</td></tr>`).join('') + '</tbody>';
+      rows.map((r) => `<tr class="${r.fecha === ultima && enCurso ? 'partial' : ''}"><td>${F.fecha(r.fecha)}</td><td><span class="dot" style="--c:${COL[r.canal]}"></span>${r.canal}</td><td>${r.ola}</td><td class="num">${F.int(r.alcance)}</td><td class="num">${F.int(r.impresiones)}</td><td class="num">${dash(r.interacciones, F.int)}</td><td class="num">${dash(r.reproducciones, F.int)}</td><td class="num">${dash(r.clics, F.int)}</td><td class="num">${F.usd(r.costo)}</td><td class="num">${(r.impresiones ? F.usd(r.costo / r.impresiones * 1000) : '—')}</td></tr>`).join('') + '</tbody>';
   };
   segs('seg-det', (v) => { detCanal = v; drawTabla(); });
 
