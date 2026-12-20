@@ -161,20 +161,35 @@ h1, h2, h3 { margin: 0; }
 .pill.ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
 .pill.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
 .pill.bad { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); }
-.olr-card { margin-top: var(--gap); }
-.olr-wrap { overflow-x: auto; margin-top: 6px; }
-.olr { display: grid; grid-template-columns: 150px repeat(4, minmax(120px, 1fr)); gap: 0; min-width: 640px; }
-.olr > div { padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-top: 1px solid var(--line); text-align: center; }
-.olr > .olr-h { border-top: 0; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-bottom: 4px; }
-.olr > .olr-h em { font-style: normal; font-size: 9.5px; color: #fff; background: var(--blue); border-radius: 999px; padding: 1px 7px; letter-spacing: .04em; }
-.olr > .olr-c { align-items: flex-start; text-align: left; }
-.olr-c b { font-size: 14px; color: var(--c); } .olr-c small { color: var(--muted); font-size: 11px; }
-.olr-bub { height: 84px; display: grid; place-items: center; width: 100%; }
-.olr-bub i { display: block; border-radius: 50%; background: var(--c); opacity: .88; box-shadow: 0 6px 16px -8px var(--c); }
-.olr-v { font-weight: 800; font-size: 15px; } .olr-f { font-size: 11px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); border-radius: 999px; padding: 2px 9px; }
-.olr-x { color: var(--muted); font-size: 12px; }
-.olr-f { white-space: nowrap; }
-@media (max-width: 760px) { .olr { grid-template-columns: 80px repeat(4, 100px); min-width: 480px; } .olr > div { padding: 8px 4px; } .olr-bub { height: 62px; } .olr-bub i { transform: scale(.72); } .olr-v { font-size: 13px; } .olr-f { font-size: 10px; padding: 2px 7px; } .olr-c b { font-size: 12.5px; } .cre-n { margin-left: 0; width: 100%; } }
+.olr-card { margin-top: var(--gap); position: relative; }
+.olr-wrap { overflow-x: auto; margin-top: 8px; }
+.olr2 { min-width: 760px; display: grid; gap: 10px; }
+.olr-row { display: grid; grid-template-columns: 190px 1fr; gap: 14px; align-items: center; }
+.olr-hd { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; position: relative; }
+.olr-hd div { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--fg); padding: 8px 4px; }
+.olr-hd div small { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: 2px; }
+.olr-hd div em { font-style: normal; display: inline-block; margin-top: 4px; font-size: 9.5px; color: #fff; background: var(--blue); border-radius: 999px; padding: 1px 8px; letter-spacing: .04em; }
+.olr-hd::after { content: ""; position: absolute; left: 6%; right: 2%; bottom: 0; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--sky), var(--blue)); }
+.olr-id { display: flex; gap: 10px; align-items: center; background: var(--panel-2); border-radius: 14px; padding: 12px; border-left: 4px solid var(--c); height: 100%; }
+.olr-id .ic { width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 2px 8px rgba(3,18,52,.12); }
+.olr-id .ic svg { width: 22px; height: 22px; }
+.olr-id b { display: block; color: var(--c); font-size: 14px; } .olr-id small { display: block; color: var(--muted); font-size: 11px; line-height: 1.35; } .olr-id small strong { color: var(--fg); }
+.olr-tr { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c) 6%, transparent)); border-radius: 14px; padding: 8px 0; }
+.olr-ln { position: absolute; left: 12.5%; right: 12.5%; top: 52px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 35%, transparent), var(--c)); }
+.olr-st { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: default; }
+.olr-dot { height: 88px; display: grid; place-items: center; }
+.olr-dot i { display: block; border-radius: 50%; background: radial-gradient(circle at 32% 30%, color-mix(in srgb, #fff 45%, var(--c)), var(--c) 62%); border: 3px solid var(--panel); box-shadow: 0 8px 18px -8px var(--c); transition: transform .2s; }
+.olr-st:hover .olr-dot i { transform: scale(1.08); }
+.olr-st.cur .olr-dot i { animation: olrPulse 2.2s ease-out infinite; }
+@keyframes olrPulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 45%, transparent); } 70% { box-shadow: 0 0 0 12px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .olr-st.cur .olr-dot i { animation: none; } }
+.olr-st .v { font-weight: 800; font-size: 15px; } .olr-st .f { font-size: 10.5px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.olr-st .d { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.olr-st.no .olr-dot i { width: 18px; height: 18px; background: var(--line); box-shadow: none; }
+.olr-st .ol { display: none; }
+@media (max-width: 760px) { .olr2 { min-width: 0; } .olr-row { grid-template-columns: 1fr; gap: 6px; } .olr-row:first-child { display: none; } .olr-id { padding: 8px 10px; } .olr-id .ic { width: 30px; height: 30px; } .olr-id .ic svg { width: 17px; height: 17px; } .olr-id > div { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .olr-id small { font-size: 10.5px; } .olr-ln { top: 50px; } .olr-dot { height: 64px; } .olr-dot i { transform: scale(.62); } .olr-st:hover .olr-dot i { transform: scale(.68); } .olr-st .ol { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: center; } .olr-st .v { font-size: 12px; } .olr-st .f { font-size: 9px; padding: 2px 6px; } .olr-st { gap: 3px; } }
+@media (max-width: 760px) { .olr-tr { padding: 6px 4px; } .olr-st { min-width: 0; } .olr-st .ol { font-size: 9.5px; text-align: center; line-height: 1.25; } .olr-st .v { font-size: 13px; } .olr-st .f { font-size: 9px; padding: 2px 5px; } }
+@media (max-width: 380px) { .olr-st .f { white-space: normal; text-align: center; line-height: 1.2; max-width: 100%; } }
 .cre-ctl { gap: 10px; } .cre-n { font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--muted); margin-left: auto; }
 .stats b { white-space: nowrap; }
 .kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 12.5px; border-top: 1px dashed var(--line); padding-top: 10px; }
@@ -506,7 +521,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 
   <div class="sec" id="kpi"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></i><h2>KPI · Media Flow</h2><span class="sec-line"></span><p>Cumplimiento de la planificación para el período completo Nov–Dic</p></div>
   <div class="flow" id="flow"></div>
-  <section class="card olr-card" id="olr"><div class="olr-head"><div><h3>Alcance y frecuencia por ola</h3><p class="sub">Cada burbuja muestra el alcance (Meta) o los usuarios únicos (YouTube y Display) que reporta la plataforma en esa ola, y debajo su frecuencia. No se suman entre olas porque un mismo usuario puede repetirse.</p></div></div><div class="olr-wrap"><div class="olr" id="olr-grid"></div></div></section>
+  <section class="card olr-card" id="olr"><h3>Recorrido por ola</h3><p class="sub">La presencia de cada canal a lo largo de las cuatro olas de la campaña. Meta muestra alcance; YouTube y Display, usuarios únicos; TikTok, views. El tamaño de cada punto se compara dentro de su canal y las olas no se suman entre sí.</p><div class="olr-wrap"><div class="olr2" id="olr-grid"></div></div></section>
   <p class="flow-note">La línea vertical en cada barra marca lo esperado a la fecha según los días transcurridos hasta el 31 de diciembre. Los $750 de LinkedIn se reasignaron a TikTok, que queda con $3,000 para los dos meses.</p>
 
   <div class="sec" id="mix"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><h2>Mix e inversión</h2><span class="sec-line"></span><p>Cómo se reparte lo invertido y cuánto cuesta cada resultado</p></div>
@@ -576,7 +591,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   </footer>
 </main>
 
-<script src="datos.js?v=202612202115"></script>
+<script src="datos.js?v=202612202150"></script>
 <script>
 (() => {
   const D = window.FP_DATA;
@@ -707,21 +722,33 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
     return n;
   }));
 
-  // Alcance y frecuencia por ola
-  (() => { const OW = ['W1-W2', 'W3-W4', 'DIC W1-W2', 'DIC W3-W4'], cur = ultima <= '2026-11-15' ? 'W1-W2' : ultima <= '2026-11-30' ? 'W3-W4' : ultima <= '2026-12-15' ? 'DIC W1-W2' : 'DIC W3-W4';
-    const CH = [['Meta', 'Alcance'], ['YouTube', 'Usuarios únicos'], ['Display', 'Usuarios únicos']], mx = Math.max(...D.olas.map((o) => o.alcance));
-    let h = '<div class="olr-h"></div>' + OW.map((o) => `<div class="olr-h">${OLL(o)}${o === cur && enCurso ? ' <em>en curso</em>' : ''}</div>`).join('');
-    CH.forEach(([c, lab]) => { h += `<div class="olr-c" style="--c:${COL[c]}"><b>${c === 'Meta' ? 'Meta FB/IG' : c}</b><small>${lab}</small></div>`;
-      OW.forEach((o) => { const r = D.olas.find((x) => x.canal === c && x.ola === o);
-        if (!r) { h += `<div style="--c:${COL[c]}"><div class="olr-bub"><span class="olr-x">Sin pauta</span></div></div>`; return; }
-        const d = Math.round(22 + 58 * Math.sqrt(r.alcance / mx));
-        h += `<div style="--c:${COL[c]}" title="${c} · ${OLL(o)}: ${F.int(r.alcance)} · frecuencia ${F.d2(r.frecuencia)}"><div class="olr-bub"><i style="width:${d}px;height:${d}px"></i></div><span class="olr-v num">${F.int(r.alcance)}</span><span class="olr-f">Frecuencia ${F.d2(r.frecuencia)}</span></div>`; }); });
-    document.getElementById('olr-grid').innerHTML = h; })();
-
   // ---------- Tooltip ----------
   const tipFor = (box) => { let t = box.querySelector(':scope > .tip'); if (!t) { t = el('div', 'tip'); box.append(t); } return {
     show(ev, lines) { t.innerHTML = '<b>' + esc(lines[0]) + '</b>' + lines.slice(1).map((l) => '<div>' + esc(l) + '</div>').join(''); const r = box.getBoundingClientRect(); let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12; t.style.opacity = 1; const w = t.offsetWidth; if (x + w > r.width) x = Math.max(0, ev.clientX - r.left - w - 12); t.style.left = x + 'px'; t.style.top = y + 'px'; },
     hide() { t.style.opacity = 0; } }; };
+
+  // Recorrido por ola
+  (() => { const OW = ['W1-W2', 'W3-W4', 'DIC W1-W2', 'DIC W3-W4'], FE = { 'W1-W2': '5–15 nov', 'W3-W4': '16–30 nov', 'DIC W1-W2': '1–15 dic', 'DIC W3-W4': '16–31 dic' };
+    const cur = ultima <= '2026-11-15' ? 'W1-W2' : ultima <= '2026-11-30' ? 'W3-W4' : ultima <= '2026-12-15' ? 'DIC W1-W2' : 'DIC W3-W4';
+    const ttv = (o) => D.tiktok.filter((r) => r.ola === o), ttViews = (o) => sum(ttv(o), 'views');
+    const CH = [
+      { c: 'Meta', n: 'Meta FB/IG', m: 'Alcance', get: (o) => { const r = D.olas.find((x) => x.canal === 'Meta' && x.ola === o); return r && { v: r.alcance, chip: 'Frecuencia ' + F.d2(r.frecuencia), tip: ['Alcance: ' + F.int(r.alcance), 'Frecuencia: ' + F.d2(r.frecuencia), 'CPM: ' + F.usd(r.cpm)] }; } },
+      { c: 'YouTube', n: 'YouTube', m: 'Usuarios únicos', get: (o) => { const r = D.olas.find((x) => x.canal === 'YouTube' && x.ola === o); return r && { v: r.alcance, chip: 'Frecuencia ' + F.d2(r.frecuencia), tip: ['Usuarios únicos: ' + F.int(r.alcance), 'Frecuencia: ' + F.d2(r.frecuencia), 'CPM: ' + F.usd(r.cpm)] }; } },
+      { c: 'TikTok', n: 'TikTok', m: 'Views', get: (o) => { const v = ttViews(o), c = sum(ttv(o), 'costo'); return v ? { v, chip: 'CPV ' + F.usd4(c / v), tip: ['Views: ' + F.int(v), 'Inversión: ' + F.usd(c), 'Me gusta: ' + F.int(sum(ttv(o), 'likes')), 'Nuevos seguidores: ' + F.int(sum(ttv(o), 'seguidores'))] } : null; } },
+      { c: 'Display', n: 'Display', m: 'Usuarios únicos', get: (o) => { const r = D.olas.find((x) => x.canal === 'Display' && x.ola === o); return r && { v: r.alcance, chip: 'Frecuencia ' + F.d2(r.frecuencia), tip: ['Usuarios únicos: ' + F.int(r.alcance), 'Frecuencia: ' + F.d2(r.frecuencia), 'CPM: ' + F.usd(r.cpm)] }; } }];
+    const box = document.getElementById('olr-grid');
+    let h = `<div class="olr-row"><div></div><div class="olr-hd">${OW.map((o) => `<div>${OLL(o)}<small>${FE[o]}</small>${o === cur && enCurso ? '<em>en curso</em>' : ''}</div>`).join('')}</div></div>`;
+    CH.forEach((ch) => { const pts = OW.map((o) => ch.get(o)), ok = pts.filter(Boolean), mx = Math.max(...ok.map((p) => p.v)), avg = sum(ok, 'v') / ok.length;
+      const first = pts.findIndex(Boolean), lnL = 12.5 + first * 25;
+      h += `<div class="olr-row" style="--c:${COL[ch.c]}"><div class="olr-id"><span class="ic">${LOGO[ch.c]}</span><div><b>${ch.n}</b><small>${ch.m}</small><small>Promedio por ola: <strong>${F.int(Math.round(avg))}</strong></small></div></div>
+        <div class="olr-tr"><span class="olr-ln" style="left:${lnL}%"></span>${pts.map((p, j) => { if (!p) return `<div class="olr-st no"><span class="ol">${OLL(OW[j])}</span><div class="olr-dot"><i></i></div><span class="d">Sin pauta</span></div>`;
+          const d = Math.round(30 + 50 * Math.sqrt(p.v / mx)), dl = j > first && pts[j - 1] ? (p.v / pts[j - 1].v - 1) : null;
+          return `<div class="olr-st${OW[j] === cur && enCurso ? ' cur' : ''}" data-c="${ch.c}" data-j="${j}"><span class="ol">${OLL(OW[j])}${OW[j] === cur && enCurso ? ' ·&nbsp;en curso' : ''}</span><div class="olr-dot"><i style="width:${d}px;height:${d}px"></i></div><span class="v num">${F.int(p.v)}</span><span class="f">${p.chip}</span></div>`; }).join('')}</div></div>`; });
+    box.innerHTML = h;
+    const tp = tipFor(document.getElementById('olr'));
+    box.querySelectorAll('.olr-st[data-c]').forEach((st) => { const ch = CH.find((x) => x.c === st.dataset.c), j = +st.dataset.j, p = ch.get(OW[j]);
+      const on = (ev) => tp.show(ev, [ch.n + ' · ' + OLL(OW[j]) + (OW[j] === cur && enCurso ? ' (en curso)' : ''), ...p.tip]); st.addEventListener('pointermove', on); st.addEventListener('pointerdown', on); st.addEventListener('pointerleave', () => tp.hide()); });
+  })();
 
   // ---------- Donas ----------
   const donut = (id, parts, centro, sub) => {
