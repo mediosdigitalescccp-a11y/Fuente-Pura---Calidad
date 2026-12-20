@@ -576,7 +576,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   </footer>
 </main>
 
-<script src="datos.js?v=202612202045"></script>
+<script src="datos.js?v=202612202115"></script>
 <script>
 (() => {
   const D = window.FP_DATA;
@@ -636,13 +636,14 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   document.getElementById('phase-bar-l').setAttribute('aria-label', 'Día ' + diaN + ' de ' + totalDias);
   document.getElementById('phase-date').textContent = F.fecha(ultima) + (enCurso ? ' (en curso)' : '');
 
+  const avgOla = (c) => { const o = olas(c); return { a: o.reduce((s, x) => s + x.alcance, 0) / o.length, f: o.reduce((s, x) => s + x.frecuencia, 0) / o.length, n: o.length }; };
   const tiles = [
-    ['Inversión total', F.usd(inv), F.pct(inv / budget) + ' de ' + F.usd0(budget), 'var(--blue)'],
-    ['Impresiones', F.int(impTot), 'Meta, YouTube y Display', 'var(--sky)'],
-    (() => { const o = olas('Meta'), cur = o[o.length - 1], prev = o.slice(0, -1); return ['Alcance Meta · ' + OLL(cur.ola), F.int(cur.alcance), 'frecuencia ' + F.d2(cur.frecuencia) + prev.map((p) => ' · ' + OLL(p.ola) + ': ' + F.int(p.alcance)).join(''), COL.Meta]; })(),
-    ['Views YouTube', F.int(T.YouTube.views), 'VTR ' + F.pct1(T.YouTube.views / T.YouTube.imp), COL.YouTube],
-    ['Views TikTok', F.int(T.TikTok.views), F.int(T.TikTok.seg) + ' nuevos seguidores', COL.TikTok],
-    ['Impresiones Display', F.int(T.Display.imp), 'CTR ' + F.pct2(T.Display.clics / T.Display.imp), COL.Display]
+    (() => { const m = avgOla('Meta'); return ['Alcance Meta', F.int(Math.round(m.a)), 'Promedio por ola<br>Frecuencia ' + F.d2(m.f), COL.Meta]; })(),
+    (() => { const m = avgOla('YouTube'); return ['Usuarios únicos YouTube', F.int(Math.round(m.a)), 'Promedio por ola<br>Frecuencia ' + F.d2(m.f), COL.YouTube]; })(),
+    (() => { const m = avgOla('Display'); return ['Usuarios únicos Display', F.int(Math.round(m.a)), 'Promedio por ola<br>Frecuencia ' + F.d2(m.f), COL.Display]; })(),
+    ['Impresiones totales', F.int(impTot), 'Meta, YouTube y Display<br>CPM promedio ' + F.usd((T.Meta.costo + T.YouTube.costo + T.Display.costo) / impTot * 1000), 'var(--sky)'],
+    ['Views TikTok', F.int(T.TikTok.views), F.int(T.TikTok.seg) + ' nuevos seguidores<br>CPV ' + F.usd4(T.TikTok.costo / T.TikTok.views), COL.TikTok],
+    ['Inversión total', F.usd(inv), F.pct(inv / budget) + ' de ' + F.usd0(budget) + '<br>Disponible ' + F.usd0(budget - inv), 'var(--blue)']
   ];
   document.getElementById('tiles').replaceChildren(...tiles.map(([a, b, c, col]) => { const t = el('div', 'tile', `<small>${a}</small><b class="num">${b}</b><span>${c}</span>`); t.style.setProperty('--c', col); return t; }));
 
