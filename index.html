@@ -559,7 +559,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   </footer>
 </main>
 
-<script src="datos.js?v=202612201945"></script>
+<script src="datos.js?v=202612202000"></script>
 <script>
 (() => {
   const D = window.FP_DATA;
@@ -927,9 +927,13 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   const statRows = (rows) => '<div class="stats">' + rows.map(([k, v]) => `<div><span>${k}</span><b class="num">${v}</b></div>`).join('') + '</div>';
   const FMT = (n) => /^PPV/.test(n) ? ['PPV · video', 'var(--c-meta)'] : /^MP/.test(n) ? ['MP · carrusel', 'var(--navy)'] : ['PPL · estático', 'var(--sky)'];
   const nombre = (n) => n.replace(/_/g, ' ');
+  // Spots de diciembre: misma pieza en Meta, TikTok y YouTube (mismo producto y duración); se usa el cuadro del video
+  const SPOT_YT = { PPV_SPOT_CALIDAD_30ss: 'KCxRExTWuVU', PPV_SPOT_CALIDAD_15ss: 'Rr54qCRWCoI', PPV_SPOT_MINERAL_CALIDAD_10ss: '81yoNUAVDlQ', PPV_SPOT_GASIFICADA_CALIDAD_13ss: 'Jk-y-7oRtT0', PPV_SPOT_GASIFICADA_CALIDAD_10ss: 'glsorLmbtz0',
+    'Agua Mineral 30seg': 'KCxRExTWuVU', 'Agua Mineral 15seg': 'Rr54qCRWCoI', 'Agua Mineral 10seg': '81yoNUAVDlQ', 'Agua Gasificada 13seg': 'Jk-y-7oRtT0', 'Agua Gasificada 10seg': 'glsorLmbtz0' };
+  const spotBg = (k) => SPOT_YT[k] ? `url('img/spot_${SPOT_YT[k]}.jpg') center / cover no-repeat, ` : '';
   const CAR = { MP_CALIDAD_V1: ['MP_CALIDAD_V1_1', 'MP_CALIDAD_2'], MP_CALIDAD_V2: ['MP_CALIDAD_V2_1', 'MP_CALIDAD_2'] };
   document.getElementById('cre-meta').replaceChildren(...cres.map((c, i) => { const [f, col] = FMT(c.creativo), a = el('article', 'cre');
-    a.innerHTML = `<div class="thumb" role="img" aria-label="Pieza ${c.creativo}"><div class="ph">Fuente Pura · ${nombre(c.creativo)}</div>${CAR[c.creativo] ? `<div class="mp-car" tabindex="0" aria-label="Carrusel de ${CAR[c.creativo].length} imágenes">${CAR[c.creativo].map((src, j) => `<img src="img/${src}.jpg" alt="${nombre(c.creativo)}, imagen ${j + 1}">`).join('')}</div><div class="mp-dots">${CAR[c.creativo].map((_, j) => `<button type="button" aria-label="Imagen ${j + 1}" aria-pressed="${j === 0}"></button>`).join('')}</div>` : `<div style="position:absolute;inset:0;background:url('img/${c.creativo}.jpg') center / cover no-repeat${c.url ? `, url('${c.url}') center / cover no-repeat` : ''}"></div>`}<span class="rank">#${i + 1}</span>${/^PPV/.test(c.creativo) ? '<span class="play" aria-hidden="true"></span>' : ''}</div>
+    a.innerHTML = `<div class="thumb" role="img" aria-label="Pieza ${c.creativo}"><div class="ph">Fuente Pura · ${nombre(c.creativo)}</div>${CAR[c.creativo] ? `<div class="mp-car" tabindex="0" aria-label="Carrusel de ${CAR[c.creativo].length} imágenes">${CAR[c.creativo].map((src, j) => `<img src="img/${src}.jpg" alt="${nombre(c.creativo)}, imagen ${j + 1}">`).join('')}</div><div class="mp-dots">${CAR[c.creativo].map((_, j) => `<button type="button" aria-label="Imagen ${j + 1}" aria-pressed="${j === 0}"></button>`).join('')}</div>` : `<div style="position:absolute;inset:0;background:${spotBg(c.creativo)}url('img/${c.creativo}.jpg') center / cover no-repeat${c.url ? `, url('${c.url}') center / cover no-repeat` : ''}"></div>`}<span class="rank">#${i + 1}</span>${/^PPV/.test(c.creativo) ? '<span class="play" aria-hidden="true"></span>' : ''}</div>
       <div class="cre-body"><span class="fmt" style="--c:${col}">${f}</span><div class="cre-name">${nombre(c.creativo)}</div>${statRows([['Impresiones', F.M(c.impresiones)], ['Interacciones', F.int(c.interacciones)], ['% interacción', F.pct2(c.tasa)], ...(/^PPV/.test(c.creativo) ? [['Reproducciones', F.M(c.reproducciones)], ['% reproducción', F.pct1(c.reproducciones / c.impresiones)]] : [])])}</div>`; return a; }));
   document.querySelectorAll('#cre-meta .mp-car').forEach((car) => { const dots = [...car.parentElement.querySelectorAll('.mp-dots button')];
     const set = () => { const k = Math.round(car.scrollLeft / car.clientWidth); dots.forEach((d, j) => d.setAttribute('aria-pressed', String(j === k))); };
@@ -957,7 +961,7 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
   // Cortes de diciembre: dark posts (no publicados en el perfil de TikTok), con link al video en Drive
   const OLD_ = { 'DIC W1-W2': 0, 'DIC W3-W4': 1 }, dark = D.tt_piezas.filter((r) => r.ola.startsWith('DIC') && r.views > 0).sort((a, b) => OLD_[a.ola] - OLD_[b.ola] || b.views - a.views), darkOla = (o) => dark.filter((r) => r.ola === o);
   document.getElementById('cre-yt').append(...dark.map((v, i) => { const a = el('a', 'cre'); a.href = v.url; a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = `<div class="thumb wide" style="background-image:url('img/${ttImg[v.video]}.jpg')" role="img" aria-label="Video ${v.pieza}"><span class="rank">TikTok · ${OLL(v.ola)} #${darkOla(v.ola).indexOf(v) + 1}</span><span class="play" aria-hidden="true"></span></div>
+    a.innerHTML = `<div class="thumb wide" style="background:${SPOT_YT[v.pieza] ? spotBg(v.pieza).replace(/, $/, '') : `url('img/${ttImg[v.video]}.jpg') center / cover no-repeat`}" role="img" aria-label="Video ${v.pieza}"><span class="rank">TikTok · ${OLL(v.ola)} #${darkOla(v.ola).indexOf(v) + 1}</span><span class="play" aria-hidden="true"></span></div>
       <div class="cre-body" style="--c:var(--c-tt)"><span class="fmt">TikTok · dark post</span><div class="cre-name">${v.pieza}<small style="display:block;font-weight:600;color:var(--muted);font-size:10.5px">${OLL(v.ola)} · video en Drive</small></div>${statRows([['Views', F.int(v.views)], ['Me gusta', F.int(v.likes)], ['CPV', v.costo ? F.usd4(v.costo / v.views) : '—']])}
       ${(() => { const tot = sum(darkOla(v.ola), 'views'), sh = v.views / tot; return `<small class="qt">Aporte a las views de ${OLL(v.ola)}</small><div class="qshare" role="img" aria-label="${F.pct(sh)} de las views de los cortes de ${OLL(v.ola)} en TikTok"><p><b class="num">${F.pct(sh)}</b> de las ${F.int(tot)} views que suman los ${darkOla(v.ola).length} cortes de ${OLL(v.ola)} en TikTok</p><div class="qtrack"><i style="width:${Math.max(2, sh * 100)}%"></i></div></div><div class="qlab" style="grid-template-columns:1fr"><span>${F.int(v.perfil)} visitas al perfil · ${F.int(v.seguidores)} nuevos seguidores</span></div>`; })()}</div>`; return a; }));
   const SERIES = [
