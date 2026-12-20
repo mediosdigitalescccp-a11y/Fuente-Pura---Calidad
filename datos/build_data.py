@@ -2,8 +2,8 @@
 import json, collections, os, re, sys
 D0 = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D0)
 import hoja as H
-W12, W34, DIC12 = H.W12, H.W34, H.DIC12
-ola = lambda f: W12 if f <= '2026-11-15' else W34 if f <= '2026-11-30' else DIC12
+W12, W34, DIC12, DIC34 = H.W12, H.W34, H.DIC12, H.DIC34
+ola = lambda f: W12 if f <= '2026-11-15' else W34 if f <= '2026-11-30' else DIC12 if f <= '2026-12-15' else DIC34
 L = lambda t: [l.split() for l in t.strip().split('\n')]
 diario = []
 for f, a, i, e, v, t, c in L(H.META): diario.append(dict(canal='Meta', fecha=f, ola=ola(f), alcance=int(a), impresiones=int(i), interacciones=int(e), reproducciones=int(v), thruplays=int(t), costo=float(c)))
@@ -16,7 +16,7 @@ creativos = []
 for line in H.META_CRE.split('\n'):
     d, rest = line.split('|')
     for it in rest.split(';'):
-        n, a, i, e, *v = it.split(); creativos.append(dict(fecha='2026-' + d, url=H.CRE_URL.get(n, ''), creativo=n, alcance=int(a), impresiones=int(i), interacciones=int(e), reproducciones=int(v[0]) if v else None))
+        n, a, i, e, *v = it.split(); creativos.append(dict(fecha='2026-' + d, url=H.CRE_URL.get(n, ''), creativo=n.split('~')[0], clave=n, alcance=int(a), impresiones=int(i), interacciones=int(e), reproducciones=int(v[0]) if v else None))
 videos = []
 for line in H.YT_VID.split('\n'):
     d, rest = line.split('|')
